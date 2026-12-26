@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#260b19">
+<title>Для тебя 💓</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Georgia,serif;color:#fff1f5}
+body{min-height:100svh;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 35%,#67233f 0,#351124 48%,#180914 100%);padding:24px}
+.card{position:relative;width:min(100%,390px);padding:42px 25px 36px;text-align:center;border:1px solid #e98aa855;border-radius:28px;background:#3b1428b8;box-shadow:0 20px 80px #08030999;backdrop-filter:blur(8px)}
+h1{font-size:clamp(27px,8vw,36px);font-weight:normal;margin:0 0 25px;letter-spacing:.3px}
+.heart{font-family:Arial,sans-serif;font-size:92px;line-height:1;margin:8px 0 30px;display:inline-block;filter:drop-shadow(0 0 20px #ff5b91aa);animation:pulse 1.35s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.13)}}
+button{border:0;border-radius:999px;padding:15px 29px;background:linear-gradient(135deg,#ff8bad,#e94c7d);color:#3b1024;font:bold 16px Arial,sans-serif;box-shadow:0 8px 25px #f34d8055;cursor:pointer}
+button:active{transform:scale(.97)}
+.message{display:none;margin:27px 0 0;font-size:24px;line-height:1.45;color:#ffd9e5;animation:appear .8s ease both}
+.message.show{display:block}
+@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.note{font:12px Arial,sans-serif;color:#e9aabd99;margin-top:24px}
+.float{position:fixed;bottom:-40px;color:#ff8bad;opacity:0;pointer-events:none;animation:rise linear infinite}
+@keyframes rise{0%{transform:translateY(0) rotate(0);opacity:0}15%{opacity:.55}85%{opacity:.45}100%{transform:translateY(-110svh) rotate(35deg);opacity:0}}
+</style>
+</head>
+<body>
+<div class="card">
+<h1>Маленькое кое-что для тебя</h1>
+<div class="heart">♥</div><br>
+<button id="open">Открыть 💓</button>
+<div class="message" id="message">на вайбкодил для тебя, любимость 💓</div>
+<div class="note">сделано с теплом</div>
+</div>
+<script>
+const tg=window.Telegram?.WebApp;
+if(tg){tg.ready();tg.expand();}
+document.getElementById('open').addEventListener('click',()=>{
+ document.getElementById('message').classList.add('show');
+ document.getElementById('open').textContent='💗';
+ if(tg)tg.HapticFeedback?.impactOccurred('light');
+});
+for(let i=0;i<18;i++){
+ const e=document.createElement('span');e.className='float';e.textContent=Math.random()>.5?'♥':'♡';
+ e.style.left=Math.random()*100+'%';e.style.fontSize=(12+Math.random()*22)+'px';
+ e.style.animationDuration=(9+Math.random()*12)+'s';e.style.animationDelay=(-Math.random()*18)+'s';
+ document.body.appendChild(e);
+}
+</script>
+</body>
+</html>
